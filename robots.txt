@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://receipts.aimpospot.com/sitemap.xml
