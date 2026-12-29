@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Factures et reçus Temu en PDF, en une seule fois</title>
+<meta name="description" content="Extension Chrome qui télécharge en PDF les reçus et factures de vos commandes Temu et affiche vos dépenses après remboursements.">
+<link rel="canonical" href="https://receipts.aimpospot.com/fr/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Factures et reçus Temu en PDF, en une seule fois">
+<meta property="og:description" content="Extension Chrome qui télécharge en PDF les reçus et factures de vos commandes Temu et affiche vos dépenses après remboursements.">
+<meta property="og:url" content="https://receipts.aimpospot.com/fr/">
+<meta property="og:image" content="https://receipts.aimpospot.com/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/base.css">
+<style>
+:root{--bg:#f0fbf7;--ink:#10201d;--muted:#50635f;--line:#c5ddd6;--card:#fff;--link:#0f766e;--btn:#0f766e;--btn-hover:#115e59;--btn-ink:#fff;--focus:#d97706;--r:8px;--r2:4px}
+.hero .split{grid-template-columns:1.2fr .8fr;padding:40px 0 64px}
+.hero img.panel{border-radius:12px;width:100%;max-width:376px;margin-inline:auto;box-shadow:0 18px 44px rgba(16,32,29,.14)}
+.files{background:#fff;border-block:1px solid var(--line)}
+.list{margin:26px 0 0;padding:0;list-style:none;font:15px/1.4 Consolas,"SF Mono",Menlo,monospace;border-top:1px solid var(--line)}
+.list li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.list span{color:var(--muted);flex:none;font-family:"Segoe UI",system-ui,sans-serif}
+.receipt{background:#fff;padding:32px 28px 40px;font-variant-numeric:tabular-nums;max-width:400px;width:100%;margin-inline:auto;--z:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;-webkit-mask:var(--z);mask:var(--z)}
+.receipt div{display:flex;justify-content:space-between;padding:9px 0}
+.receipt .tot{border-top:2px dashed var(--line);margin-top:8px;padding-top:18px;font-weight:700;font-size:1.35rem}
+@media(max-width:820px){.hero .split{grid-template-columns:1fr;padding:20px 0 48px}}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "Bulk Receipts & Invoices for Temu",
+ "description": "Extension Chrome qui télécharge en PDF les reçus et factures de vos commandes Temu et affiche vos dépenses après remboursements.",
+ "url": "https://receipts.aimpospot.com/fr/",
+ "image": "https://receipts.aimpospot.com/share.jpg",
+ "applicationCategory": "BrowserApplication",
+ "operatingSystem": "Chrome on Windows, macOS, Linux and ChromeOS",
+ "installUrl": "https://chromewebstore.google.com/detail/kjgaojlbgihefkhchjjdmhnfoacajodk",
+ "author": {
+  "@type": "Person",
+  "name": "David Amiguinho"
+ },
+ "offers": [
+  {
+   "@type": "Offer",
+   "name": "Free",
+   "price": "0",
+   "priceCurrency": "EUR"
+  },
+  {
+   "@type": "Offer",
+   "name": "Paid, yearly",
+   "price": "19",
+   "priceCurrency": "EUR"
+  }
+ ]
+}
+</script>
+<link rel="alternate" hreflang="en" href="https://receipts.aimpospot.com/">
+<link rel="alternate" hreflang="pt-PT" href="https://receipts.aimpospot.com/pt/">
+<link rel="alternate" hreflang="fr" href="https://receipts.aimpospot.com/fr/">
+<link rel="alternate" hreflang="es" href="https://receipts.aimpospot.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://receipts.aimpospot.com/">
+<style>.langs{display:flex;gap:10px;margin-left:14px}.langs a{color:inherit;text-decoration:none;padding:8px 2px}.langs a[aria-current]{font-weight:700;text-decoration:underline}</style>
+</head>
+<body>
+<div class="hero">
+<header class="wrap top"><a class="brand" href="/fr/"><img src="/logo.png" alt="" width="34" height="34">Bulk Receipts &amp; Invoices</a><nav aria-label="Page"><a href="#files">Fichiers</a><a href="#spending">Dépenses</a><a href="#pricing">Tarifs</a></nav><span class="langs"><a href="/" hreflang="en">EN</a> <a href="/pt/" hreflang="pt">PT</a> <a href="/fr/" hreflang="fr" aria-current=page>FR</a> <a href="/es/" hreflang="es">ES</a></span></header>
+<div class="wrap split">
+<div>
+<h1>Tous vos reçus et factures Temu, en une seule fois</h1>
+<p class="lead">Choisissez une période et cliquez sur Download. Vous obtenez un PDF par commande, prêt pour votre comptable, sans ouvrir les commandes une à une.</p>
+<div class="cta"><a class="btn" href="https://chromewebstore.google.com/detail/kjgaojlbgihefkhchjjdmhnfoacajodk">Ajouter à Chrome gratuitement</a><a href="https://youtu.be/Lo2FHVU-jds">Voir la démonstration</a></div>
+<p class="small muted">L’extension est disponible en anglais, espagnol et portugais, pas encore en français.</p>
+<p class="small muted">Vos 5 premières commandes sont gratuites.</p>
+</div>
+<img class="panel" src="/panel.webp" width="376" height="538" alt="Le panneau de l’extension avec une période, un bouton de téléchargement et un total de 198,86 € en 7 commandes">
+</div></div>
+<main>
+<section class="files" id="files"><div class="wrap">
+<h2>Des fichiers faciles à retrouver</h2>
+<p class="muted">Chaque nom contient la date, le numéro de commande et le montant : ils se classent tout seuls dans le dossier.</p>
+<ul class="list">
+<li>2026-10-04_PO-000-0001_24.90EUR.pdf<span>Reçu</span></li>
+<li>2026-10-11_PO-000-0002_61.35EUR.pdf<span>Reçu</span></li>
+<li>2026-10-11_PO-000-0002_61.35EUR_invoice.pdf<span>Facture</span></li>
+<li>2026-10-19_PO-000-0003_12.48EUR.pdf<span>Reçu</span></li>
+</ul>
+<p class="small muted">Noms d’exemple. Chaque commande a un reçu. La facture est émise par le vendeur : vous ne l’obtenez que si elle existe.</p>
+</div></section>
+<section id="spending"><div class="wrap split">
+<div>
+<h2>Voyez ce que vous avez réellement dépensé</h2>
+<p>Choisissez cette année, l’année dernière, les 12 derniers mois ou d’autres dates. L’extension additionne vos commandes, retire les remboursements et affiche le total de chaque mois.</p>
+<p>Cette partie est gratuite, sans limite de commandes.</p>
+</div>
+<div class="receipt" role="img" aria-label="Exemple : payé 240 euros, remboursé 35,50 euros, dépensé 204,50 euros"><div><span>Payé</span><span>€240.00</span></div><div><span>Remboursé</span><span>−€35.50</span></div><div class="tot"><span>Dépensé</span><span>€204.50</span></div></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+<h2>Vos commandes vont dans votre dossier Téléchargements, et nulle part ailleurs</h2>
+<p>L’extension utilise la session Temu déjà ouverte. Elle ne demande jamais votre mot de passe et les données de vos commandes ne sont envoyées à aucun de nos serveurs. Aucun suivi.</p>
+</div></section>
+<section id="pricing" style="padding-top:0"><div class="wrap">
+<h2>Tarifs</h2>
+<div class="plans">
+<div class="plan"><h3>Gratuit</h3><p class="price">0 €</p><ul><li>Total des dépenses sur n’importe quelle période</li><li>Reçus et factures de vos 5 premières commandes</li><li>Fichiers PDF séparés</li></ul></div>
+<div class="plan"><h3>Payé</h3><p class="price">19 € <small>par an</small></p><ul><li>Toutes les commandes, sans limite</li><li>Tout dans un seul ZIP</li><li>Un récapitulatif CSV avec date, numéro de commande et montant</li></ul></div>
+</div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="faq">
+<h2>Questions</h2>
+<details><summary>Quelle est la différence entre un reçu et une facture ?</summary><p>Le reçu indique ce que vous avez acheté et combien vous avez payé. La facture est le document fiscal ; sur Temu, c’est le vendeur qui l’émet, donc beaucoup de commandes n’ont qu’un reçu. <a href="https://receipts.aimpospot.com/download-temu-invoices/">Lire le guide complet (en anglais)</a>.</p></details>
+<details><summary>Mon comptable acceptera-t-il le reçu ?</summary><p>Demandez-lui, car cela dépend de votre situation. Le PDF du reçu est créé par l’extension à partir de la page du reçu de Temu, et le précise en pied de page. Le PDF de la facture est le fichier de Temu.</p></details>
+<details><summary>Temu l’autorise-t-il ?</summary><p>Les conditions d’utilisation de Temu peuvent restreindre l’accès automatisé à votre compte. Utilisez l’extension pour vos propres commandes, sous votre responsabilité.</p></details>
+<details><summary>Fonctionne-t-elle sur mon téléphone ?</summary><p>Non. C’est une extension Chrome pour ordinateur.</p></details>
+</div></div></section>
+<section id="details" style="padding-top:0"><div class="wrap"><div class="faq">
+<h2>Description complète</h2>
+<p>Un téléchargeur de factures Temu pour ceux qui tiennent leur propre comptabilité : récupérez en bloc les reçus et factures de toutes vos commandes, au lieu de les ouvrir une à une.</p>
+<p>Ouvrez la page de vos commandes Temu, choisissez une période et cliquez sur « Download receipts &amp; invoices ». Les fichiers sont nommés clairement : date_commande_montant.pdf.</p>
+<h3 style="margin-top:28px">CE QUE VOUS OBTENEZ POUR CHAQUE COMMANDE</h3>
+<ul>
+<li>Le reçu de la commande en PDF (articles, vendeurs, totaux, TVA incluse, moyen de paiement)</li>
+<li>La facture en PDF, exactement telle que Temu la fournit, lorsque le vendeur l’a émise. Toutes les commandes n’ont pas de facture : sur Temu, ce sont les vendeurs qui les émettent.</li>
+</ul>
+<h3 style="margin-top:28px">GRATUIT</h3>
+<ul>
+<li>Voyez combien vous avez dépensé sur Temu sur n’importe quelle période : payé, remboursé et réellement dépensé</li>
+<li>Dépenses par mois (ou par an), avec des périodes en un clic : cette année, l’année dernière, 12 derniers mois, tout</li>
+<li>Vos 5 premières commandes, en PDF séparés</li>
+<li>Filtre par dates</li>
+<li>Noms de fichiers clairs</li>
+<li>Progression visible et liste des commandes en échec, avec un bouton pour réessayer</li>
+</ul>
+<h3 style="margin-top:28px">PAYANT (annuel)</h3>
+<ul>
+<li>Aucune limite de commandes</li>
+<li>Tout dans un seul ZIP</li>
+<li>Un récapitulatif CSV : date, numéro, montant, devise, noms des fichiers du reçu et de la facture</li>
+</ul>
+<h3 style="margin-top:28px">CONFIDENTIEL PAR CONCEPTION</h3>
+<ul>
+<li>Fonctionne uniquement avec la session Temu déjà ouverte</li>
+<li>Ne demande ni ne conserve jamais votre mot de passe</li>
+<li>Aucun serveur à nous, aucune statistique, aucun code distant : vos fichiers vont de Temu à votre dossier Téléchargements, et nulle part ailleurs</li>
+<li>Attend 1 à 2 secondes entre les requêtes</li>
+</ul>
+<h3 style="margin-top:28px">BON À SAVOIR</h3>
+<ul>
+<li>Le PDF du reçu est généré par l’extension à partir de la page du reçu de Temu, et le précise en pied de page. Le PDF de la facture est le fichier de Temu.</li>
+<li>Si Temu modifie son site, l’extension peut cesser de fonctionner jusqu’à sa mise à jour.</li>
+<li>Les conditions d’utilisation de Temu peuvent restreindre l’accès automatisé. Utilisez-la pour vos propres commandes, sous votre responsabilité.</li>
+</ul>
+<p>Sans lien avec Temu. Temu est une marque de son propriétaire.</p>
+<p>Guide (en anglais) : obtenir vos factures et reçus Temu → <a href="https://receipts.aimpospot.com/download-temu-invoices/">https://receipts.aimpospot.com/download-temu-invoices/</a></p>
+</div></div></section>
+</main>
+<footer><div class="wrap"><p>Créé par David Amiguinho au Portugal. <a href="mailto:david.amiguinho@gmail.com">Contact</a> · <a href="/privacy/">Politique de confidentialité (en anglais)</a></p><p>Guide : <a href="https://receipts.aimpospot.com/download-temu-invoices/">Comment télécharger vos factures Temu (en anglais)</a></p><p>Autres extensions : <a href="https://leadsmaps.aimpospot.com/">LeadsMaps, contacts depuis Google Maps</a> · <a href="https://revint.aimpospot.com/">ReVint, republication sur Vinted</a></p><p>Bulk Receipts &amp; Invoices est un outil indépendant, sans lien avec Temu. Temu est une marque de son propriétaire.</p></div></footer>
+</body></html>
